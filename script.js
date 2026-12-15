@@ -31,7 +31,7 @@
   // Theme toggle (remembers the visitor's choice)
   document.getElementById('themeToggle').addEventListener('click', function () {
     var current = root.getAttribute('data-theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      'dark';
     var next = current === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
