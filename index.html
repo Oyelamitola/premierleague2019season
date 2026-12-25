@@ -43,12 +43,23 @@
   </script>
   <script>
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    // Christmas mode switches itself on from 1 December to 6 January. Add ?xmas=1 or ?xmas=0 to the address to preview or hide it.
+    (function () {
+      var d = new Date(), m = d.getMonth(), day = d.getDate();
+      var on = (m === 11) || (m === 0 && day <= 6);
+      var q = /[?&]xmas=([01])/.exec(location.search); if (q) on = q[1] === '1';
+      if (on) document.documentElement.classList.add('xmas');
+    })();
   </script>
 </head>
 <body>
   <!-- Liquid glass backdrop: slow-moving colour that the glass surfaces blur -->
   <div class="liquid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <a class="skip" href="#main">Skip to content</a>
+  <canvas class="snow xmas-only" id="snow" aria-hidden="true"></canvas>
+  <a class="xmas-ribbon xmas-only" href="#season">
+    <span aria-hidden="true">🎄</span> Season's greetings! Merry Christmas and a happy 2027 from Tola and family <span aria-hidden="true">✨</span>
+  </a>
 
   <!-- ================= NAV ================= -->
   <header class="nav" id="top">
@@ -83,6 +94,7 @@
   <main id="main">
     <!-- ================= HERO ================= -->
     <section class="hero">
+      <div class="lights xmas-only" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="blob blob--coral" aria-hidden="true"></div>
       <div class="blob blob--sky" aria-hidden="true"></div>
       <div class="blob blob--sun" aria-hidden="true"></div>
@@ -109,6 +121,11 @@
         </div>
 
         <aside class="hero__card reveal" aria-label="Profile">
+          <svg class="santa-hat xmas-only" viewBox="0 0 120 100" aria-hidden="true">
+            <path d="M14 78 Q30 20 74 14 Q104 12 108 44 L96 50 Q90 32 74 34 Q52 40 46 78 Z" fill="#E8344A" stroke="#140E2A" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="6" y="70" width="58" height="18" rx="9" fill="#fff" stroke="#140E2A" stroke-width="3"/>
+            <circle cx="104" cy="54" r="11" fill="#fff" stroke="#140E2A" stroke-width="3"/>
+          </svg>
           <div class="portrait">
             <!-- Add your photo as assets/portrait.jpg (square, at least 800×800) and it shows here automatically. -->
             <img src="assets/portrait.jpg" alt="Portrait of Omotola Oyelami" width="800" height="800" onerror="this.remove()" />
@@ -133,6 +150,14 @@
         <div class="road__car">
           <svg class="char" viewBox="0 0 170 100">
             <ellipse cx="88" cy="94" rx="66" ry="5" fill="rgba(0,0,0,.12)"/>
+            <g class="xmas-only">
+              <rect x="120" y="-5" width="16" height="10" rx="2" fill="#8A5A3C" stroke="#140E2A" stroke-width="2.5"/>
+              <g fill="#1F9D6B" stroke="#140E2A" stroke-width="2.5" stroke-linejoin="round">
+                <path d="M124 -16 L124 16 L92 0 Z"/><path d="M106 -13 L106 13 L74 0 Z"/><path d="M88 -10 L88 10 L56 0 Z"/>
+              </g>
+              <circle cx="112" cy="-7" r="3" fill="#FFD84D"/><circle cx="114" cy="8" r="3" fill="#FF5D8F"/><circle cx="96" cy="5" r="2.8" fill="#5CE1E6"/><circle cx="94" cy="-6" r="2.6" fill="#fff"/><circle cx="76" cy="2" r="2.6" fill="#FF4D5E"/>
+              <path d="M84 -8 V20 M110 -15 V22" stroke="#FFD84D" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
             <g class="puff"><circle cx="10" cy="68" r="5" fill="#C9C2B4"/><circle cx="2" cy="60" r="3.5" fill="#C9C2B4"/></g>
             <path d="M18 76 V60 Q18 47 32 45 L52 42 Q64 18 92 18 H104 Q126 18 138 42 L150 46 Q160 50 160 62 V76 Z" fill="#F2603F" stroke="#140E2A" stroke-width="3" stroke-linejoin="round"/>
             <path d="M62 42 Q70 26 90 26 V42 Z" fill="#CDEBFA" stroke="#140E2A" stroke-width="3" stroke-linejoin="round"/>
@@ -152,6 +177,47 @@
     <section class="ticker" aria-label="Companies I've worked with and partners">
       <p class="sr-only">Worked at Autochek Africa, Moove, Spytrac Telematics, Computer Warehouse Group and Nitro Telematics (founder). Partnered with Bolt, Yango, InDrive, Stanbic IBTC, Access Bank, FCMB and Sovereign Finance.</p>
       <div class="ticker__track" aria-hidden="true"><ul class="ticker__list" aria-hidden="true"><li>Autochek Africa</li><li>Moove</li><li>Spytrac Telematics</li><li>Computer Warehouse Group</li><li>Nitro Telematics (founder)</li><li>Bolt</li><li>Yango</li><li>InDrive</li><li>Stanbic IBTC</li><li>Access Bank</li><li>FCMB</li><li>Sovereign Finance</li></ul><ul class="ticker__list" aria-hidden="true"><li>Autochek Africa</li><li>Moove</li><li>Spytrac Telematics</li><li>Computer Warehouse Group</li><li>Nitro Telematics (founder)</li><li>Bolt</li><li>Yango</li><li>InDrive</li><li>Stanbic IBTC</li><li>Access Bank</li><li>FCMB</li><li>Sovereign Finance</li></ul></div>
+    </section>
+
+    <!-- ================= SEASON'S GREETINGS (shows 1 Dec to 6 Jan) ================= -->
+    <section class="season xmas-only" id="season" aria-labelledby="season-title">
+      <div class="wrap">
+        <div class="season__card">
+          <div class="season__copy">
+            <p class="season__tag">Season's greetings</p>
+            <h2 class="season__title" id="season-title">Merry Christmas!</h2>
+            <p>
+              From my family to yours: thank you for every partnership, every conversation and every
+              opportunity this year. Wishing you rest, laughter and safe travels into 2027.
+            </p>
+            <p class="season__sign">With love, Tola &amp; family</p>
+          </div>
+          <svg class="season__art char" viewBox="0 0 320 340" aria-hidden="true">
+            <ellipse cx="160" cy="326" rx="140" ry="9" fill="rgba(0,0,0,.25)"/>
+            <rect x="146" y="262" width="28" height="40" rx="4" fill="#8A5A3C" stroke="#140E2A" stroke-width="3"/>
+            <path d="M160 46 L100 130 H126 L74 200 H104 L46 272 H274 L216 200 H246 L194 130 H220 Z" fill="#1F9D6B" stroke="#140E2A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M118 128 Q160 150 206 124 M92 198 Q160 226 232 196 M66 268" fill="none" stroke="#FFD84D" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+            <circle class="bulb" cx="140" cy="108" r="7" fill="#FF4D5E" stroke="#140E2A" stroke-width="2.5"/>
+            <circle class="bulb" cx="186" cy="150" r="7" fill="#5CE1E6" stroke="#140E2A" stroke-width="2.5"/>
+            <circle class="bulb" cx="118" cy="172" r="7" fill="#FFD84D" stroke="#140E2A" stroke-width="2.5"/>
+            <circle class="bulb" cx="200" cy="222" r="8" fill="#FF5D8F" stroke="#140E2A" stroke-width="2.5"/>
+            <circle class="bulb" cx="146" cy="236" r="8" fill="#FF4D5E" stroke="#140E2A" stroke-width="2.5"/>
+            <circle class="bulb" cx="96" cy="250" r="7" fill="#5CE1E6" stroke="#140E2A" stroke-width="2.5"/>
+            <circle class="bulb" cx="236" cy="256" r="7" fill="#FFD84D" stroke="#140E2A" stroke-width="2.5"/>
+            <circle class="bulb" cx="166" cy="190" r="6" fill="#fff" stroke="#140E2A" stroke-width="2.5"/>
+            <path class="star" d="M160 12 L169 31 L190 33 L174 47 L179 68 L160 57 L141 68 L146 47 L130 33 L151 31 Z" fill="#FFD84D" stroke="#140E2A" stroke-width="3.5" stroke-linejoin="round"/>
+            <rect x="40" y="276" width="62" height="48" rx="6" fill="#FF4D5E" stroke="#140E2A" stroke-width="3.5"/>
+            <path d="M71 276 V324 M40 296 H102" stroke="#FFD84D" stroke-width="6"/>
+            <path d="M71 276 Q56 258 62 270 Q66 280 71 276 Q86 258 80 270 Q76 280 71 276" fill="#FFD84D" stroke="#140E2A" stroke-width="2.5"/>
+            <rect x="206" y="288" width="76" height="36" rx="6" fill="#8B7BFF" stroke="#140E2A" stroke-width="3.5"/>
+            <path d="M244 288 V324" stroke="#FF5D8F" stroke-width="6"/>
+            <rect x="112" y="300" width="40" height="24" rx="5" fill="#5CE1E6" stroke="#140E2A" stroke-width="3"/>
+            <path d="M132 300 V324" stroke="#fff" stroke-width="5"/>
+          </svg>
+          <!-- FAMILY PHOTOS: add polaroids here, e.g. <li class="snap" style="--r:-3deg; --t: var(--pink)"><img …><span>caption</span></li> -->
+          <ul class="season__photos" id="seasonPhotos"></ul>
+        </div>
+      </div>
     </section>
 
     <!-- ================= ABOUT ================= -->

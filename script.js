@@ -37,6 +37,39 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
+
+  // Christmas snow (only in Christmas mode, and never for visitors who turn motion off)
+  (function () {
+    var c = document.getElementById('snow');
+    if (!c || !root.classList.contains('xmas') || reduceMotion) return;
+    var ctx = c.getContext('2d'), flakes = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size() {
+      w = window.innerWidth; h = window.innerHeight;
+      c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(90, w / 16));
+      while (flakes.length < n) flakes.push(make(true));
+      flakes.length = n;
+    }
+    function make(anywhere) {
+      return { x: Math.random() * w, y: anywhere ? Math.random() * h : -6, r: 1 + Math.random() * 2.4,
+               s: .35 + Math.random() * .9, d: Math.random() * Math.PI * 2, a: .35 + Math.random() * .5 };
+    }
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      var light = root.getAttribute('data-theme') === 'light';
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * .45;
+        if (f.y > h + 6) flakes[i] = f = make(false);
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = light ? 'rgba(139,123,255,' + (f.a * .7) + ')' : 'rgba(255,255,255,' + f.a + ')';
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    size(); window.addEventListener('resize', size); requestAnimationFrame(tick);
+  })();
+
   // Liquid glass: a soft glare follows the pointer across glass cards (mouse/trackpad only)
   if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion) {
     var glassSel = '.quote, .post, .cert, .hero__card, .role, .case, .tool, .skillset, .cred, .now-card, .pipe, .now-stats li, .win, .article, .principles li, .stat';

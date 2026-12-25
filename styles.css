@@ -523,3 +523,92 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   body::after { display: none; }
   .impact > .wrap, .contact > .wrap { background: #fff !important; color: #000 !important; }
 }
+
+/* ==========================================================================
+   Christmas mode. <html class="xmas"> is added by the script in <head>
+   from 1 December to 6 January, so all of this switches itself off.
+   ========================================================================== */
+:root { --xred: #FF4D5E; }
+html:not(.xmas) .xmas-only { display: none !important; }
+
+/* snow, drawn by script.js */
+.snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 55; }
+
+/* greeting ribbon */
+.xmas-ribbon {
+  display: block; padding: 9px 16px; text-align: center; text-decoration: none; font-weight: 600; font-size: .92rem; line-height: 1.35;
+  color: #fff; background: repeating-linear-gradient(-45deg, #D92C43 0 18px, #E8344A 18px 36px);
+}
+.xmas-ribbon:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* string lights across the top of the hero */
+.lights {
+  position: absolute; top: 0; left: 0; display: flex; height: 34px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M0 2 Q24 18 48 2' fill='none' stroke='%23574A86' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 0 / 48px 16px;
+}
+.lights i { position: relative; width: 48px; flex: none; }
+.lights i::before { content: ""; position: absolute; left: 21px; top: 8px; width: 6px; height: 5px; border-radius: 2px; background: #574A86; }
+.lights i::after {
+  content: ""; position: absolute; left: 18px; top: 12px; width: 12px; height: 17px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c); box-shadow: 0 0 14px 2px color-mix(in srgb, var(--c) 70%, transparent); animation: twinkle 2.4s ease-in-out infinite;
+}
+.lights i:nth-child(5n+1) { --c: var(--xred); }
+.lights i:nth-child(5n+2) { --c: var(--signal); }
+.lights i:nth-child(5n+3) { --c: var(--cyan); }
+.lights i:nth-child(5n+4) { --c: var(--pink); }
+.lights i:nth-child(5n)   { --c: #FFFFFF; }
+.lights i:nth-child(3n)::after { animation-delay: .8s; }
+.lights i:nth-child(3n+1)::after { animation-delay: 1.6s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; box-shadow: none; } }
+:root[data-theme="light"] .lights i::after { box-shadow: 0 0 8px 1px color-mix(in srgb, var(--c) 60%, transparent); }
+.xmas .hero { padding-top: 76px; }
+@media (min-width: 960px) { .xmas .hero { padding-top: 92px; } }
+
+/* santa hat hanging on the portrait card */
+.xmas .road__car { width: 124px; top: 24px; }
+.santa-hat { position: absolute; z-index: 3; width: 112px; top: -52px; right: -26px; transform: rotate(18deg); filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+@media (max-width: 640px) { .santa-hat { width: 88px; top: -40px; right: -10px; } }
+
+/* season's greetings card */
+.season { padding: 56px 0 8px; }
+.season__card {
+  position: relative; display: grid; gap: 32px; align-items: center; padding: clamp(28px, 5vw, 56px); border-radius: 32px; overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.4) 0 1.6px, transparent 2.6px) 0 0 / 97px 89px,
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,.22) 0 1.2px, transparent 2.2px) 13px 29px / 61px 73px,
+    radial-gradient(ellipse at 85% 0%, rgba(255,77,94,.5), transparent 60%),
+    linear-gradient(150deg, #3A0F2E, #1D1538 70%);
+  box-shadow: var(--shadow), inset 0 0 0 2px rgba(255,216,77,.55);
+  color: #F3EFFF;
+}
+.season__card:has(.season__photos li) { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .season__card:has(.season__photos li) { grid-template-columns: .9fr 1.1fr; gap: 48px; } }
+.season__copy { max-width: 34em; }
+.season__art { width: min(100%, 360px); justify-self: center; }
+.season__art .star { transform-origin: 160px 34px; animation: starglow 2.6s ease-in-out infinite; }
+@keyframes starglow { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(8deg); } }
+.season__art .bulb { animation: twinkle 2.4s ease-in-out infinite; }
+.season__art .bulb:nth-of-type(2n) { animation-delay: .9s; }
+.season__art .bulb:nth-of-type(3n) { animation-delay: 1.7s; }
+@media (min-width: 900px) { .season__card { grid-template-columns: 1.2fr .8fr; } }
+.season__card:has(.season__photos li) .season__art { display: none; }
+.season__tag {
+  display: inline-block; margin-bottom: 18px; padding: 7px 14px; border-radius: 10px; transform: rotate(-2deg);
+  background: var(--xred); color: #fff; font-weight: 700; font-size: .9rem; box-shadow: 4px 4px 0 var(--signal);
+}
+.season__title { font-size: clamp(2.8rem, 8vw, 5.2rem); font-weight: 800; line-height: .95; letter-spacing: -.04em; margin-bottom: 18px; color: var(--signal); }
+.season__copy p { color: #D9D2F5; font-size: 1.08rem; line-height: 1.6; }
+.season__sign { font-family: var(--hand); font-size: 1.9rem !important; font-weight: 700; color: #FF9DB0 !important; margin-top: 10px; transform: rotate(-2deg); display: inline-block; }
+.season__photos:empty { display: none; }
+.season__photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 16px; }
+.season__photos .snap img { aspect-ratio: 4 / 5; }
+
+/* the eyebrow and "currently" dots go festive red */
+.xmas .eyebrow__dot, .xmas .now__dot { background: var(--xred); animation-name: pulse-red; }
+@keyframes pulse-red { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,77,94,.55); } 60% { box-shadow: 0 0 0 9px rgba(255,77,94,0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none !important; }
+  .lights i::after, .season__art .star, .season__art .bulb { animation: none; }
+}
+@media print { .snow, .xmas-ribbon, .lights, .santa-hat, .season { display: none !important; } }
