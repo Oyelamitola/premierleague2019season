@@ -601,7 +601,7 @@ html:not(.xmas) .xmas-only { display: none !important; }
 .season__sign { font-family: var(--hand); font-size: 1.9rem !important; font-weight: 700; color: #FF9DB0 !important; margin-top: 10px; transform: rotate(-2deg); display: inline-block; }
 .season__photos:empty { display: none; }
 .season__photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 16px; }
-.season__photos .snap img { aspect-ratio: 4 / 5; }
+.season__photos .snap img { aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
 
 /* the eyebrow and "currently" dots go festive red */
 .xmas .eyebrow__dot, .xmas .now__dot { background: var(--xred); animation-name: pulse-red; }
@@ -612,3 +612,4 @@ html:not(.xmas) .xmas-only { display: none !important; }
   .lights i::after, .season__art .star, .season__art .bulb { animation: none; }
 }
 @media print { .snow, .xmas-ribbon, .lights, .santa-hat, .season { display: none !important; } }
+@media (max-width: 640px) { .season__photos .snap span { font-size: 1.1rem; } .season__photos .snap { padding: 7px 7px 10px; } }
